@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Registro — Conquer Academia</title>
+  <meta name="description" content="Formulario de registro para Conquer Academia.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Logo Conquer" width="160">
+    <nav>
+      <ul>
+        <li><a href="index.htm">Home</a></li>
+        <li><a href="quienes-somos.htm">Quiénes somos</a></li>
+        <li><a href="cursos.htm">Cursos</a></li>
+        <li><a href="blog.htm">Blog</a></li>
+        <li><a href="registro.htm">Registro</a></li>
+        <li><a href="login.htm">Login</a></li>
+        <li><a href="contacto.htm">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Formulario de registro</h1>
+    <form action="#" method="post" enctype="multipart/form-data" novalidate>
+      <label for="nombre">Nombre completo</label><br>
+      <input type="text" id="nombre" name="nombre" required><br><br>
+
+      <label for="fecha-nac">Fecha de nacimiento</label><br>
+      <input type="date" id="fecha-nac" name="fecha-nac" required><br><br>
+
+      <label for="email">Email</label><br>
+      <input type="email" id="email" name="email" required><br><br>
+
+      <label for="direccion">Dirección</label><br>
+      <input type="text" id="direccion" name="direccion"><br><br>
+
+      <label for="web">Página web</label><br>
+      <input type="url" id="web" name="web" placeholder="https://"><br><br>
+
+      <label for="foto">Foto (perfil)</label><br>
+      <input type="file" id="foto" name="foto" accept="image/*"><br><br>
+
+      <label for="bio">Biografía</label><br>
+      <textarea id="bio" name="bio" rows="6" cols="40" placeholder="Cuéntanos sobre ti"></textarea><br><br>
+
+      <button type="submit">Registrarse</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; Conquer Academia 2025. <a href="aviso-legal.htm">Aviso legal</a></p>
+  </footer>
+</body>
+</html>

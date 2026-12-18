@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TeAutomatizo — Hacemos que lo complejo parezca fácil</title>
+    <meta
+      name="description"
+      content="TeAutomatizo: soluciones y automatizaciones para pequeñas empresas y curiosos con prisa."
+    />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --accent: #10b981;
+        --muted: #93c5fd;
+        --glass: rgba(255, 255, 255, 0.04);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, #071021 0%, #0b1220 100%);
+        color: #e6eef8;
+        line-height: 1.5;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        backdrop-filter: blur(4px);
+      }
+      .logo {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo .mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), #3b82f6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #012;
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+      }
+      .logo h1 {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+      .logo p {
+        margin: 0;
+        font-size: 0.82rem;
+        color: #cfe8ff;
+      }
+      nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+      }
+      .hero {
+        padding: 36px 28px;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 28px;
+        align-items: start;
+      }
+      .hero .lead {
+        max-width: 720px;
+      }
+      h2 {
+        font-size: 2rem;
+        margin: 0 0 6px;
+      }
+      p.lead {
+        color: #cfe8ff;
+        opacity: 0.9;
+      }
+      .searchCard {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .search {
+        display: flex;
+        gap: 8px;
+      }
+      .search input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: inherit;
+      }
+      .search button {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--accent);
+        border: 0;
+        color: #012;
+        font-weight: 700;
+      }
+      .gallery {
+        padding: 18px 28px 80px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        cursor: zoom-in;
+      }
+      .card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+      }
+      .card .meta {
+        padding: 12px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 6px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+        font-size: 0.77rem;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      footer {
+        padding: 20px 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.02);
+        color: #a9c9ff;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(1, 6, 12, 0.6);
+        z-index: 60;
+        padding: 20px;
+      }
+      .modal .panel {
+        max-width: 1000px;
+        width: 100%;
+        background: #071021;
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .modal img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .logo .mark {
+          width: 44px;
+          height: 44px;
+        }
+      }
+      .calendar-section,
+      .products {
+        padding: 28px;
+      }
+      .calendar-section h3,
+      .products h3 {
+        margin-bottom: 12px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 600px;
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 8px;
+        text-align: center;
+      }
+      th {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      ul.products-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+        max-width: 720px;
+      }
+      ul.products-list li {
+        background: var(--card);
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="mark" aria-hidden>TA</div>
+        <div>
+          <h1>TeAutomatizo</h1>
+          <p>Hacemos que tu trabajo parezca magia (sin conejos ni varitas).</p>
+        </div>
+      </div>
+      <nav>
+        <button
+          class="btn"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+        >
+          Contacto
+        </button>
+        <a class="btn" href="#gallery">Galería</a>
+        <a class="btn" href="#calendar">Citas</a>
+        <a class="btn" href="#products">Productos</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="lead">
+        <h2>Automatiza lo aburrido. Potencia lo que importa.</h2>
+        <p class="lead">
+          TeAutomatizo es una muestra ficticia de landing para presentar
+          servicios de automatización, bots, workflows y pequeñas soluciones con
+          chispa. Usa el buscador para filtrar ejemplos de proyectos o imágenes.
+        </p>
+      </div>
+
+      <aside class="searchCard" aria-labelledby="buscar">
+        <label id="buscar" style="font-weight: 700">Buscador rápido</label>
+        <div class="search" style="margin-top: 8px">
+          <input
+            id="q"
+            type="search"
+            placeholder="Busca por nombre, etiqueta o categoría..."
+            aria-label="Buscar proyectos"
+          />
+          <button id="clear">Limpiar</button>
+        </div>
+        <p
+          style="
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #cfe8ff;
+            opacity: 0.9;
+          "
+        >
+          Consejo: prueba palabras como <span class="tag">iot</span>
+          <span class="tag">web</span> <span class="tag">rpa</span>
+        </p>
+      </aside>
+    </section>
+
+    <main id="gallery" class="gallery">
+      <h3 style="margin: 6px 0 14px">Galería de proyectos</h3>
+      <div class="grid" id="grid">
+        <article
+          class="card"
+          data-title="Termostato inteligente"
+          data-tags="iot,domotica"
+        >
+          <img
+            src="https://picsum.photos/seed/termostato/640/400"
+            alt="Termostato inteligente"
+          />
+          <div class="meta">
+            <strong>Termostato inteligente</strong>
+            <div style="margin-top: 8px">
+              <span class="tag">IoT</span> <span class="tag">Domótica</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-title="Bot de atención"
+          data-tags="rpa,chatbot"
+        >
+          <img
+            src="https://picsum.photos/seed/bot/640/400"
+            alt="Bot de atención"
+          />
+          <div class="meta">
+            <strong>Bot de atención</strong>
+            <div style="margin-top: 8px">
+              <span class="tag">RPA</span> <span class="tag">Chatbot</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-title="Panel de control web"
+          data-tags="web,dashboard"
+        >
+          <img
+            src="https://picsum.photos/seed/panel/640/400"
+            alt="Panel de control"
+          />
+          <div class="meta">
+            <strong>Panel de control web</strong>
+            <div style="margin-top: 8px">
+              <span class="tag">Web</span> <span class="tag">Dashboard</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-title="Automatización de facturas"
+          data-tags="rpa,finance"
+        >
+          <img
+            src="https://picsum.photos/seed/facturas/640/400"
+            alt="Automatización facturas"
+          />
+          <div class="meta">
+            <strong>Automatización de facturas</strong>
+            <div style="margin-top: 8px">
+              <span class="tag">RPA</span> <span class="tag">Finanzas</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-title="Integración tienda"
+          data-tags="ecommerce,api"
+        >
+          <img
+            src="https://picsum.photos/seed/tienda/640/400"
+            alt="Integración tienda online"
+          />
+          <div class="meta">
+            <strong>Integración tienda</strong>
+            <div style="margin-top: 8px">
+              <span class="tag">E-commerce</span> <span class="tag">API</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-title="Análisis de datos"
+          data-tags="data,analytics"
+        >
+          <img
+            src="https://picsum.photos/seed/datos/640/400"
+            alt="Análisis de datos"
+          />
+          <div class="meta">
+            <strong>Análisis de datos</strong>
+            <div style="margin-top: 8px">
+              <span class="tag">Data</span> <span class="tag">Analytics</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <section id="calendar" class="calendar-section">
+      <h3>Reserva tu cita</h3>
+      <p>
+        Selecciona el día y hora que prefieras para una consulta o demostración
+        personalizada.
+      </p>
+      <form
+        onsubmit="event.preventDefault(); alert('Gracias por reservar, te contactaremos para confirmar.');"
+      >
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" required />
+        <label for="hora">Hora:</label>
+        <input type="time" id="hora" required />
+        <button class="btn" style="margin-left: 10px">Reservar</button>
+      </form>
+    </section>
+
+    <section id="products" class="products">
+      <h3>Productos y servicios</h3>
+      <p>
+        Una muestra de lo que podríamos ofrecer si fuésemos una empresa de
+        automatización de verdad (y con café ilimitado):
+      </p>
+      <ul class="products-list">
+        <li>
+          <strong>Chatbots personalizados</strong> — Atención automática y
+          soporte 24/7.
+        </li>
+        <li>
+          <strong>Automatización de facturas</strong> — Extrae datos, clasifica
+          y archiva sin esfuerzo.
+        </li>
+        <li>
+          <strong>Paneles de control en tiempo real</strong> — Visualiza
+          métricas y resultados.
+        </li>
+        <li>
+          <strong>Integración con APIs externas</strong> — Conecta tus
+          herramientas sin volverte loco.
+        </li>
+        <li>
+          <strong>Workflows internos</strong> — Optimiza procesos repetitivos.
+        </li>
+        <li>
+          <strong>Domótica empresarial</strong> — Control inteligente de
+          oficinas y energía.
+        </li>
+        <li>
+          <strong>Análisis predictivo</strong> — Usa tus datos para anticiparte
+          al futuro.
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" style="padding: 18px 28px">
+      <div
+        style="
+          max-width: 720px;
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.01),
+            transparent
+          );
+          padding: 16px;
+          border-radius: 12px;
+          border: 1px solid rgba(255, 255, 255, 0.03);
+        "
+      >
+        <h3>Contacto rápido</h3>
+        <p>
+          ¿Quieres que te prepare una demo en 48 horas (bueno, esto es una demo
+          de ejemplo)? Déjame tu correo y mensajito.
+        </p>
+        <form
+          onsubmit="event.preventDefault(); alert('Gracias — este formulario es demo. Copia y pega tu mensaje en el correo: demo@teautomatizo.local');"
+        >
+          <input
+            type="email"
+            placeholder="tu@correo.com"
+            required
+            style="
+              width: 50%;
+              padding: 10px;
+              border-radius: 8px;
+              border: 1px solid rgba(255, 255, 255, 0.04);
+              background: transparent;
+              color: inherit;
+            "
+          />
+          <button class="btn" style="margin-left: 8px">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <small
+        >TeAutomatizo • Plantilla demo — hecho con cariño y un poco de
+        café.</small
+      >
+    </footer>
+
+    <script>
+      const q = document.getElementById("q");
+      const grid = document.getElementById("grid");
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const clear = document.getElementById("clear");
+
+      function filter(val) {
+        const term = val.trim().toLowerCase();
+        cards.forEach((c) => {
+          const title = c.dataset.title.toLowerCase();
+          const tags = (c.dataset.tags || "").toLowerCase();
+          if (!term || title.includes(term) || tags.includes(term)) {
+            c.classList.remove("hidden");
+          } else {
+            c.classList.add("hidden");
+          }
+        });
+      }
+
+      q.addEventListener("input", (e) => filter(e.target.value));
+      clear.addEventListener("click", () => {
+        q.value = "";
+        filter("");
+        q.focus();
+      });
+
+      const modal = document.createElement("div");
+    </script>
+  </body>
+</html>
